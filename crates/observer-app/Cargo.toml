@@ -1,0 +1,26 @@
+[package]
+name = "observer-app"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "observer_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+observer-core = { path = "../observer-core" }
+observer-ingest = { path = "../observer-ingest" }
+tauri = { workspace = true, features = ["tray-icon", "image-png"] }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+notify.workspace = true
+scopeguard = "1"
+
+[dev-dependencies]
+tempfile.workspace = true

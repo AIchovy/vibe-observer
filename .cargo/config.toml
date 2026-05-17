@@ -1,0 +1,4 @@
+[alias]
+ci-test = "test --workspace --all-features"
+ci-lint = "clippy --workspace --all-targets -- -D warnings"
+ci-fmt = "fmt --all -- --check"

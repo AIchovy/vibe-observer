@@ -1,0 +1,17 @@
+[package]
+name = "observer-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+once_cell.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

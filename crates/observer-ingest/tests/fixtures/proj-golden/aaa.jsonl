@@ -1,0 +1,5 @@
+{"type":"session_start","sessionId":"aaa","timestamp":"2026-05-15T10:00:00Z","cwd":"/Users/me/code/golden"}
+{"type":"user","sessionId":"aaa","timestamp":"2026-05-15T10:00:05Z","text":"hello"}
+{"type":"assistant","sessionId":"aaa","timestamp":"2026-05-15T10:00:06Z","message":{"model":"claude-sonnet-4-6","usage":{"input_tokens":100,"output_tokens":50,"cache_read_input_tokens":200},"content":[{"type":"tool_use","id":"tu_1","name":"Read","input":{"path":"/x"}}]}}
+{"type":"assistant","sessionId":"aaa","timestamp":"2026-05-15T10:00:09Z","message":{"model":"claude-sonnet-4-6","usage":{"input_tokens":300,"output_tokens":150,"cache_read_input_tokens":600},"content":[{"type":"tool_use","id":"tu_2","name":"Bash","input":{"cmd":"ls"}},{"type":"tool_use","id":"tu_3","name":"Read","input":{"path":"/x"}}]}}
+{"type":"summary","sessionId":"aaa","timestamp":"2026-05-15T10:01:00Z","tokens_before":40000,"tokens_after":8000}

@@ -1,0 +1,29 @@
+[package]
+name = "observer-ingest"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "observer_ingest"
+path = "src/lib.rs"
+
+[[bin]]
+name = "observer-debug"
+path = "src/bin/observer-debug.rs"
+
+[dependencies]
+observer-core = { path = "../observer-core" }
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+walkdir.workspace = true
+clap.workspace = true
+hex = "0.4"
+
+[dev-dependencies]
+tempfile.workspace = true
+filetime = "0.2"
