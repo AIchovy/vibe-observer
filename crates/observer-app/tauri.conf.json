@@ -1,7 +1,7 @@
 {
   "$schema": "../../node_modules/@tauri-apps/cli/schema.json",
   "productName": "VibeObserver",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "identifier": "com.vibeobserver.app",
   "build": {
     "frontendDist": "../../dist",
@@ -43,10 +43,18 @@
   },
   "bundle": {
     "active": true,
-    "targets": "app",
+    "targets": ["app", "dmg"],
     "icon": ["icons/icon.png", "icons/icon.icns"],
+    "category": "DeveloperTool",
+    "shortDescription": "Local-first profiler for Claude Code",
+    "longDescription": "Vibe Observer captures every Claude Code hook event into a local SQLite, attributes cost by project / model / tool / session, surfaces loop and failure clusters, and shows a Gantt-style trace so you can see exactly where the seconds (and dollars) went. All data stays on your machine.",
     "macOS": {
-      "minimumSystemVersion": "12.0"
+      "minimumSystemVersion": "12.0",
+      "dmg": {
+        "appPosition": { "x": 180, "y": 220 },
+        "applicationFolderPosition": { "x": 480, "y": 220 },
+        "windowSize": { "width": 660, "height": 400 }
+      }
     }
   }
 }
