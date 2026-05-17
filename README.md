@@ -17,6 +17,38 @@
 
 ---
 
+## 📸 At a glance
+
+<div align="center">
+  <img src="screenshots/screen1.png" alt="Dashboard — Cost Attribution" width="92%" />
+  <p><sub><b>Dashboard.</b> Subscription-aware framing with a 30-day cost trend; today / month / all-time at the top, attribution tabs below. The numbers are API-list-price equivalents, not what you actually paid.</sub></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen2.png" alt="Token detail" />
+      <p><sub><b>Token detail.</b> 99.9 % cache hit rate. Daily stacked breakdown of input / output / cache_read / cache_write. Plus an explainer for why cache_write also costs money.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen3.png" alt="Behavior analysis" />
+      <p><sub><b>Behavior analysis.</b> Tool-call heatmap by week × hour, top tools by call count, and a $/tool cost-efficiency ranking that surfaces the most context-heavy sessions.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen4.png" alt="Session detail with Gantt trace" />
+      <p><sub><b>Session detail · Gantt trace.</b> The dark-red bars are top-decile-slow spans — six minutes of <code>AskUserQuestion</code> stand out at a glance. Click any bar to jump to that step in the conversation below.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen5.png" alt="Menu-bar popover" />
+      <p><sub><b>Menu-bar popover.</b> Today / month / ROI · hook health · priciest sessions · loop-cluster warnings — all without leaving what you're doing.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Why Vibe Observer
 
 Claude Code makes you fast — and it makes it very easy to spend without

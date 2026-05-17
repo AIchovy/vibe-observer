@@ -17,6 +17,38 @@
 
 ---
 
+## 📸 产品速览
+
+<div align="center">
+  <img src="screenshots/screen1.png" alt="Dashboard · 成本归因" width="92%" />
+  <p><sub><b>Dashboard。</b>订阅模式视角 + 30 天成本趋势,顶部为今日 / 本月 / 累计,下方是归因 Tab。数字是 API 价等值,不是你真实付的钱。</sub></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen2.png" alt="Token 细节" />
+      <p><sub><b>Token 细节。</b>99.9% 缓存命中率。input / output / cache_read / cache_write 每日堆叠分布,外加一段对"cache_write 为什么也要钱"的解释。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen3.png" alt="行为分析" />
+      <p><sub><b>行为分析。</b>工具调用周 × 小时热力图、Top 工具调用频次、$/tool 成本效率排行,把上下文重 / 卡死的 session 顶出来。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen4.png" alt="Session 详情 · Gantt 时间轴" />
+      <p><sub><b>Session 详情 · Gantt 时间轴。</b>深红色条是 top 10% 慢的 span —— 一眼能看到 6 分钟的 <code>AskUserQuestion</code> 堵在中间。点击任意条跳到下方对话对应步骤。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshots/screen5.png" alt="菜单栏 popover" />
+      <p><sub><b>菜单栏 popover。</b>今日 / 本月 / ROI · hook 健康 · 最贵 session · 循环聚集预警 —— 不用切到主窗就能看。</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 为什么做这个
 
 Claude Code 让人写得快,也让人**花得不知不觉**。一个偏 Opus 的长 session
