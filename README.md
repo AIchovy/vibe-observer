@@ -175,38 +175,6 @@ per-token rates so cross-session and cross-day aggregates always
 reconcile. Worktrees are normalised at query time via a single SQL
 expression so the data layer stays simple.
 
-## 📊 vs. the alternatives
-
-| | ccusage | claude-replay | Mnemo | OTel | Anthropic Dreaming | **Vibe Observer** |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| Local-only | ✅ | ✅ | ✅ | ❌ (needs Grafana) | ❌ (cloud) | ✅ |
-| Cost attribution | basic | ❌ | ❌ | ❌ | ✅ | ✅ deep |
-| Session timeline | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
-| Gantt trace | ❌ | ❌ | ❌ | partial | ❌ | ✅ |
-| Behavior signals (loops, failures, file thrash) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Subscription-mode framing | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Subagent visibility | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| User-auditable | ❌ | ❌ | ❌ | partial | ❌ | ✅ |
-| One install, no fragmentation | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
-
-## 🗺 Roadmap
-
-**Phase 1 — Observability** (current)
-Dashboard, Session detail, Trace view, Transparency, Menu-bar.
-
-**Phase 2 — Token Optimizer** (planned)
-Auto-generate `CLAUDE.md` / Skills from recurring patterns. Custom
-`PreCompact` summarisation. Cache-hit-rate suggestions ("move these 3
-sections to the top of CLAUDE.md to save ~$X/month"). On-the-fly
-detection of circular reads with optional `PreToolUse` denial.
-
-**Phase 3 — Cross-session memory**
-Local semantic index of decisions, error fixes, and rejected approaches
-so Claude doesn't have to re-discover them every new session.
-
-Windows support and a signed/notarised distribution `.app` are tracked
-in [issues](../../issues).
-
 ## 🤝 Contributing
 
 Issues and PRs welcome. The architecture is documented in

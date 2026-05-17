@@ -160,35 +160,6 @@ cargo tauri build                # 完整 .app(用于分发)
 始终对得上。Worktree 在查询时通过单条 SQL 表达式归一,所以数据层保持
 简单。
 
-## 📊 vs. 同类工具
-
-| | ccusage | claude-replay | Mnemo | OTel | Anthropic Dreaming | **Vibe Observer** |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| 纯本地 | ✅ | ✅ | ✅ | ❌(需 Grafana) | ❌(云端) | ✅ |
-| 成本归因 | 基础 | ❌ | ❌ | ❌ | ✅ | ✅ 深入 |
-| Session 时间线 | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
-| Gantt trace | ❌ | ❌ | ❌ | 部分 | ❌ | ✅ |
-| 行为信号(循环、失败、文件颠簸) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| 订阅模式叙事 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Subagent 可见 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| 用户可审计 | ❌ | ❌ | ❌ | 部分 | ❌ | ✅ |
-| 一次安装,不碎片化 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
-
-## 🗺 路线图
-
-**Phase 1 — 可观测性**(当前)
-Dashboard、Session 详情、Trace 视图、透明度面板、菜单栏 popover。
-
-**Phase 2 — Token Optimizer**(规划中)
-从重复模式自动生成 `CLAUDE.md` / Skill。`PreCompact` 自定义压缩。
-Cache 命中率优化建议("把这 3 段挪到 CLAUDE.md 顶部,每月省 \$X")。
-循环读取实时检测 + 可选的 `PreToolUse` 拦截。
-
-**Phase 3 — 跨 session 记忆**
-对决策、报错修复、被否方案做本地语义索引,避免每个新 session 都从头探索。
-
-Windows 支持、签名 & 公证 `.app` 分发包都在 [issues](../../issues) 跟踪。
-
 ## 🤝 参与贡献
 
 欢迎 issue / PR。设计文档在 [`docs/superpowers/specs/`](docs/superpowers/specs/),
