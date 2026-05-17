@@ -197,10 +197,162 @@ function ModeSelector() {
   );
 }
 
+type ActionId = "dry" | "rescan" | "purge" | "uninstall";
+
+function ControlsCard() {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState<ActionId | null>(null);
+  const [confirming, setConfirming] = useState<ActionId | null>(null);
+  const [result, setResult] = useState<{
+    ok: boolean;
+    msg: string;
+    id: number;
+  } | null>(null);
+
+  // Auto-clear a stale "click to confirm" state after 5 s.
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setTimeout(() => setConfirming(null), 5000);
+    return () => clearTimeout(t);
+  }, [confirming]);
+
+  // Auto-fade the result banner after 6 s.
+  useEffect(() => {
+    if (!result) return;
+    const id = result.id;
+    const t = setTimeout(
+      () => setResult((cur) => (cur && cur.id === id ? null : cur)),
+      6000,
+    );
+    return () => clearTimeout(t);
+  }, [result]);
+
+  const tell = (ok: boolean, msg: string) =>
+    setResult({ ok, msg, id: Date.now() });
+
+  async function run(
+    id: ActionId,
+    op: () => Promise<{ ok: boolean; msg: string }>,
+  ) {
+    setBusy(id);
+    setConfirming(null);
+    try {
+      const r = await op();
+      tell(r.ok, r.msg);
+    } catch (e) {
+      tell(false, `${e}`);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const onDryRun = () =>
+    run("dry", async () => {
+      const r = await api.dryRunCheck();
+      return r.ok
+        ? {
+            ok: true,
+            msg: `Dry-run probe round-tripped (raw_event id ${r.roundtrip_event_id}). Hooks are wired correctly.`,
+          }
+        : { ok: false, msg: `Dry-run failed: ${r.error ?? "no detail"}` };
+    });
+
+  const onRescan = () =>
+    run("rescan", async () => {
+      await api.triggerBackfill();
+      qc.invalidateQueries({ queryKey: ["observer_status"] });
+      qc.invalidateQueries({ queryKey: ["summary"] });
+      return { ok: true, msg: "Re-scan started. Stats will refresh as files are imported." };
+    });
+
+  const onPurge = () =>
+    run("purge", async () => {
+      const n = await api.purgeNoisyAudit();
+      qc.invalidateQueries({ queryKey: ["audit", 50] });
+      return {
+        ok: true,
+        msg:
+          n === 0
+            ? "Nothing to purge — already clean."
+            : `Deleted ${n} legacy insert_raw_event audit rows.`,
+      };
+    });
+
+  const onUninstallClick = () => {
+    if (confirming !== "uninstall") {
+      setConfirming("uninstall");
+      return;
+    }
+    run("uninstall", async () => {
+      const r = await api.hookUninstall();
+      qc.invalidateQueries({ queryKey: ["observer_status"] });
+      return {
+        ok: true,
+        msg: `Removed ${r.removed_hooks} Observer hook entries from settings.json. Other tools' hooks (if any) preserved.`,
+      };
+    });
+  };
+
+  const btn = (
+    id: ActionId,
+    label: string,
+    onClick: () => void,
+    danger = false,
+  ) => {
+    const isBusy = busy === id;
+    const isConfirming = confirming === id;
+    const classes = [
+      "px-3 py-1.5 rounded border text-xs",
+      danger ? "text-destructive border-destructive/40" : "",
+      isConfirming ? "bg-destructive text-white border-destructive" : "",
+      isBusy ? "opacity-60 cursor-wait" : "hover:bg-muted",
+    ].join(" ");
+    return (
+      <button
+        key={id}
+        className={classes}
+        disabled={isBusy || (busy !== null && busy !== id)}
+        onClick={onClick}
+      >
+        {isBusy
+          ? `${label}…`
+          : isConfirming
+            ? "Click again to confirm"
+            : label}
+      </button>
+    );
+  };
+
+  return (
+    <Card title="Controls">
+      <div className="flex flex-wrap gap-2">
+        {btn("dry", "Run dry-run probe", onDryRun)}
+        {btn("rescan", "Re-scan ~/.claude/projects/", onRescan)}
+        {btn("purge", "Purge legacy audit noise", onPurge)}
+        {btn("uninstall", "Uninstall Observer hooks", onUninstallClick, true)}
+      </div>
+      {result && (
+        <div
+          className={`mt-3 px-3 py-2 rounded text-xs ${result.ok ? "bg-green-500/10 text-green-700 dark:text-green-300" : "bg-red-500/10 text-destructive"}`}
+        >
+          {result.ok ? "✓" : "✗"} {result.msg}
+        </div>
+      )}
+      {confirming === "uninstall" && !busy && (
+        <div className="mt-2 text-[10px] text-muted-foreground">
+          This will remove Observer's hook entries from{" "}
+          <code>~/.claude/settings.json</code>. Other tools' hooks (if any)
+          are preserved byte-for-byte. Click the red button again within 5 s
+          to confirm, or click anywhere else to cancel.
+        </div>
+      )}
+    </Card>
+  );
+}
+
 export default function Transparency() {
   const status = useObserverStatus();
   const audit = useTransparency(50);
-  const qc = useQueryClient();
 
   const s = status.data;
 
@@ -325,60 +477,7 @@ export default function Transparency() {
         )}
       </Card>
 
-      <Card title="Controls">
-        <div className="flex flex-wrap gap-2 text-xs">
-          <button
-            className="px-3 py-1.5 rounded border"
-            onClick={() =>
-              api
-                .dryRunCheck()
-                .then((r) =>
-                  alert(
-                    r.ok
-                      ? `✓ Dry-run probe round-tripped (event id ${r.roundtrip_event_id}). Hooks are wired correctly.`
-                      : `✗ Dry-run failed: ${r.error ?? "no detail"}`,
-                  ),
-                )
-            }
-          >
-            Run dry-run probe
-          </button>
-          <button
-            className="px-3 py-1.5 rounded border"
-            onClick={() =>
-              api.triggerBackfill().then(() => {
-                qc.invalidateQueries({ queryKey: ["observer_status"] });
-              })
-            }
-          >
-            Re-scan ~/.claude/projects/
-          </button>
-          <button
-            className="px-3 py-1.5 rounded border"
-            onClick={() => {
-              api.purgeNoisyAudit().then((n) => {
-                alert(`Deleted ${n} legacy insert_raw_event audit rows.`);
-                qc.invalidateQueries({ queryKey: ["audit", 50] });
-              });
-            }}
-          >
-            Purge legacy audit noise
-          </button>
-          <button
-            className="px-3 py-1.5 rounded border text-destructive"
-            onClick={() => {
-              if (confirm("Uninstall Observer hooks from ~/.claude/settings.json? Your other hooks (if any) will be preserved.")) {
-                api.hookUninstall().then((r) => {
-                  alert(`Removed ${r.removed_hooks} Observer hook entries.`);
-                  qc.invalidateQueries({ queryKey: ["observer_status"] });
-                });
-              }
-            }}
-          >
-            Uninstall Observer hooks
-          </button>
-        </div>
-      </Card>
+      <ControlsCard />
     </div>
   );
 }
